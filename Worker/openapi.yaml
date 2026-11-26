@@ -4,7 +4,7 @@ info:
   description: D1へのSQLをHTTPで実行可能にします
   version: 1.0.0
 servers:
-  - url: 'http://127.0.0.1:8787'
+  - url: "http://127.0.0.1:8787"
     description: Development Server
 paths:
   /normal/batch:
@@ -30,24 +30,15 @@ paths:
                     type: array
                     items:
                       oneOf:
-                        - type: object
-                          required:
-                            - raw
-                          properties:
-                            raw:
-                              type:
-                                - string
-                                - null
-                                - number
-                        - type: object
-                          required:
-                            - blob
-                          properties:
-                            blob:
-                              type: string
-                              format: byte
+                        - type: [ string, number, "null" ]
+                        - type: array
+                          items:
+                            type: integer
+                            minimum: 0
+                            maximum: 255
       responses:
-        200:
+        "200":
+          description: SQL 文ごとの実行結果をリクエストと同じ順序で返します。
           content:
             application/json:
               schema:
@@ -62,8 +53,19 @@ paths:
                   properties:
                     success:
                       type: boolean
+                      const: true
                     results:
-                      # TODO:
+                      type: array
+                      items:
+                        type: object
+                        additionalProperties:
+                          oneOf:
+                            - type: [ string, number, "null" ]
+                            - type: array
+                              items:
+                                type: integer
+                                minimum: 0
+                                maximum: 255
                     meta:
                       title: D1Meta
                       type: object
