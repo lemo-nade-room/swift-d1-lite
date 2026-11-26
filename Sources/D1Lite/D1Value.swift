@@ -1,16 +1,14 @@
 public import Foundation
 
-/// D1 の値型を表す列挙です.
-///
-/// JSON の null は `.null` として扱います.
+/// Cloudflare D1 の値型.
 public enum D1Value: Sendable, Hashable, Codable {
-  /// 数値の値です.
+  /// INTEGER or REAL
   case number(Double)
-  /// 文字列の値です.
+  /// TEXT
   case string(String)
-  /// BLOB の値です. JSON ではバイトの数値配列として表します.
+  /// BLOB
   case data(Data)
-  /// null の値です.
+  /// NULL
   case null
 
   /// デコーダーから値を復元します.
