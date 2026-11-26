@@ -1,4 +1,4 @@
-public struct D1Result<T: Sendable & Hashable & Codable>: Sendable, Hashable, Codable {
+public struct D1Result<T: D1Tuple>: Sendable, Hashable, Codable {
   public var results: T
   public var meta: D1Meta
 
