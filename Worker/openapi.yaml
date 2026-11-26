@@ -53,6 +53,7 @@ paths:
               schema:
                 type: array
                 items:
+                  title: D1Result
                   type: object
                   required:
                     - success
