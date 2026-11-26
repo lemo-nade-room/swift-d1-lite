@@ -1,3 +1,5 @@
+public import Foundation
+
 /// D1 の値型を表す列挙です.
 ///
 /// JSON の null は `.null` として扱います.
@@ -6,6 +8,8 @@ public enum D1Value: Sendable, Hashable, Codable {
   case number(Double)
   /// 文字列の値です.
   case string(String)
+  /// BLOB の値です. JSON ではバイトの数値配列として表します.
+  case data(Data)
   /// null の値です.
   case null
 
@@ -17,8 +21,10 @@ public enum D1Value: Sendable, Hashable, Codable {
         .null
       } else if let number = try? container.decode(Double.self) {
         .number(number)
+      } else if let string = try? container.decode(String.self) {
+        .string(string)
       } else {
-        .string(try container.decode(String.self))
+        .data(Data(try container.decode([UInt8].self)))
       }
   }
 
@@ -29,6 +35,7 @@ public enum D1Value: Sendable, Hashable, Codable {
     case .null: try container.encodeNil()
     case .number(let number): try container.encode(number)
     case .string(let string): try container.encode(string)
+    case .data(let data): try container.encode(Array(data))
     }
   }
 }

@@ -14,6 +14,9 @@ import Testing
       (json: #""""#, expected: D1Value.string("")),
       (json: #"null"#, expected: D1Value.null),
       (json: #""NULL""#, expected: D1Value.string("NULL")),
+      (json: #""AQID""#, expected: D1Value.string("AQID")),
+      (json: "[]", expected: D1Value.data(Data())),
+      (json: "[0,128,255]", expected: D1Value.data(Data([0, 128, 255]))),
     ])
     func decode(json: String, expected: D1Value) throws {
       let decoder = JSONDecoder()
@@ -34,6 +37,8 @@ import Testing
       (d1: D1Value.string(""), expected: #""""#),
       (d1: D1Value.string("NULL"), expected: #""NULL""#),
       (d1: D1Value.null, expected: #"null"#),
+      (d1: D1Value.data(Data()), expected: "[]"),
+      (d1: D1Value.data(Data([0, 128, 255])), expected: "[0,128,255]"),
     ])
     func encode(d1: D1Value, expected: String) throws {
       let encoder = JSONEncoder()
@@ -42,6 +47,13 @@ import Testing
       let actual = try #require(String(data: data, encoding: .utf8))
 
       #expect(actual == expected)
+    }
+
+    @Test(arguments: ["[-1]", "[256]", "[1.5]", "[true]", #"["1"]"#, "[null]"])
+    func 不正なバイト配列はdecodeに失敗する(json: String) {
+      #expect(throws: DecodingError.self) {
+        try JSONDecoder().decode(D1Value.self, from: Data(json.utf8))
+      }
     }
   }
 }
