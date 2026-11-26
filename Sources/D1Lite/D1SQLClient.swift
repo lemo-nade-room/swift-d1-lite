@@ -41,7 +41,7 @@ public actor D1SQLClient {
         for: (each query),
         from: &iterator,
         statementsCount: statements.count,
-        resultsCount: results.count
+        resultsCount: results.count,
       ))
   }
 
@@ -49,7 +49,7 @@ public actor D1SQLClient {
     for _: D1Query<Return>,
     from iterator: inout IndexingIterator<[D1QueryResult]>,
     statementsCount: Int,
-    resultsCount: Int
+    resultsCount: Int,
   ) throws -> D1Result<Return> where Return: D1RecordsDecodable {
     guard let raw = iterator.next() else {
       throw D1SQLClientError.unexpectedResultCount(expected: statementsCount, actual: resultsCount)

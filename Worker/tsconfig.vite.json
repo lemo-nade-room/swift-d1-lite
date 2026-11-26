@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "tsBuildInfoFile": ".cloudflare/cache/vite.tsbuildinfo", "types": ["node"] },
+  "include": ["vite.config.ts"]
+}

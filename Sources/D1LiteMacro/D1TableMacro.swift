@@ -7,7 +7,7 @@ public struct D1TableMacro: MemberMacro, ExtensionMacro {
   public static func expansion(
     of node: AttributeSyntax,
     providingMembersOf declaration: some DeclGroupSyntax,
-    in context: some MacroExpansionContext
+    in context: some MacroExpansionContext,
   ) throws -> [DeclSyntax] {
     guard let structDecl = declaration.as(StructDeclSyntax.self) else {
       return []
@@ -39,7 +39,7 @@ public struct D1TableMacro: MemberMacro, ExtensionMacro {
     attachedTo declaration: some DeclGroupSyntax,
     providingExtensionsOf type: some TypeSyntaxProtocol,
     conformingTo protocols: [TypeSyntax],
-    in context: some MacroExpansionContext
+    in context: some MacroExpansionContext,
   ) throws -> [ExtensionDeclSyntax] {
     guard let structDecl = declaration.as(StructDeclSyntax.self) else {
       return []
@@ -61,7 +61,7 @@ public struct D1ColumnMacro: PeerMacro {
   public static func expansion(
     of node: AttributeSyntax,
     providingPeersOf declaration: some DeclSyntaxProtocol,
-    in context: some MacroExpansionContext
+    in context: some MacroExpansionContext,
   ) throws -> [DeclSyntax] {
     []
   }
@@ -110,14 +110,14 @@ fileprivate func parseColumns(from structDecl: StructDeclSyntax) -> [ColumnInfo]
       let (typeName, baseTypeName, isOptional) = typeInfo(typeSyntax)
       let (columnName, formatStyleOverride, formatStyleTypeName) = parseColumnArguments(
         columnAttribute,
-        defaultName: propertyName
+        defaultName: propertyName,
       )
       let formatStyleInfo = formatStyleExpression(
         typeName: typeName,
         baseTypeName: baseTypeName,
         isOptional: isOptional,
         override: formatStyleOverride,
-        overrideTypeName: formatStyleTypeName
+        overrideTypeName: formatStyleTypeName,
       )
       columns.append(
         ColumnInfo(
@@ -127,7 +127,7 @@ fileprivate func parseColumns(from structDecl: StructDeclSyntax) -> [ColumnInfo]
           baseTypeName: baseTypeName,
           isOptional: isOptional,
           formatStyle: formatStyleInfo.expression,
-          formatStyleTypeName: formatStyleInfo.typeName
+          formatStyleTypeName: formatStyleInfo.typeName,
         )
       )
     }
@@ -152,7 +152,7 @@ fileprivate func columnAttribute(in attributes: AttributeListSyntax?) -> Attribu
 
 fileprivate func parseColumnArguments(
   _ attribute: AttributeSyntax,
-  defaultName: String
+  defaultName: String,
 ) -> (name: String, formatStyleExpression: String?, formatStyleTypeName: String?) {
   guard let argumentList = attribute.arguments?.as(LabeledExprListSyntax.self) else {
     return (defaultName, nil, nil)
@@ -199,7 +199,7 @@ fileprivate func formatStyleExpression(
   baseTypeName: String,
   isOptional: Bool,
   override: String?,
-  overrideTypeName: String?
+  overrideTypeName: String?,
 ) -> FormatStyleInfo {
   if let override {
     let qualifiedTypeName = overrideTypeName.map { qualifyFormatStyleTypeName($0) }
@@ -210,7 +210,7 @@ fileprivate func formatStyleExpression(
       let wrappedTypeName = qualifiedTypeName ?? "D1Lite.D1CodableFormatStyle<\(typeName)>"
       return .init(
         expression: "D1Lite.D1OptionalFormatStyle(\(override))",
-        typeName: "D1Lite.D1OptionalFormatStyle<\(wrappedTypeName)>"
+        typeName: "D1Lite.D1OptionalFormatStyle<\(wrappedTypeName)>",
       )
     }
     return .init(expression: override, typeName: qualifiedTypeName)
@@ -219,7 +219,7 @@ fileprivate func formatStyleExpression(
     let inner = baseFormatStyleExpression(typeName: baseTypeName, baseTypeName: baseTypeName)
     return .init(
       expression: "D1Lite.D1OptionalFormatStyle(\(inner.expression))",
-      typeName: "D1Lite.D1OptionalFormatStyle<\(inner.typeName ?? "D1Lite.D1CodableFormatStyle<\(baseTypeName)>")>"
+      typeName: "D1Lite.D1OptionalFormatStyle<\(inner.typeName ?? "D1Lite.D1CodableFormatStyle<\(baseTypeName)>")>",
     )
   }
   return baseFormatStyleExpression(typeName: typeName, baseTypeName: baseTypeName)
@@ -240,14 +240,14 @@ fileprivate func baseFormatStyleExpression(typeName: String, baseTypeName: Strin
   case "Date":
     return .init(
       expression: "D1Lite.D1DateFormatStyle(format: D1Lite.D1FormatStyle.DateFormat.iso8601)",
-      typeName: "D1Lite.D1DateFormatStyle"
+      typeName: "D1Lite.D1DateFormatStyle",
     )
   case "Data":
     return .init(expression: "D1Lite.D1DataFormatStyle()", typeName: "D1Lite.D1DataFormatStyle")
   default:
     return .init(
       expression: "D1Lite.D1CodableFormatStyle<\(typeName)>()",
-      typeName: "D1Lite.D1CodableFormatStyle<\(typeName)>"
+      typeName: "D1Lite.D1CodableFormatStyle<\(typeName)>",
     )
   }
 }

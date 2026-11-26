@@ -27,7 +27,7 @@ public struct D1BoolFormatStyle: Sendable, ParseableFormatStyle {
         throw D1FormatStyle.ParseError.invalidFormat(
           value,
           typename: "Bool",
-          message: "0 または 1 である必要があります。"
+          message: "0 または 1 である必要があります。",
         )
       }
     }

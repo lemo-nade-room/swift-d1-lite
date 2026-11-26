@@ -8,7 +8,7 @@ import Testing
   @Test func passThrough() {
     let expected = D1RawDatabaseQueryClientError(
       errors: [.init(code: 1, message: "oops")],
-      messages: []
+      messages: [],
     )
 
     let actual = toD1RawDatabaseQueryClientErrorFromError(expected)
@@ -51,7 +51,7 @@ import Testing
             errors: [
               .init(code: 7500, message: #"near "INVALID": syntax error: SQLITE_ERROR"#)
             ],
-            messages: []
+            messages: [],
           )
       )
     } catch {

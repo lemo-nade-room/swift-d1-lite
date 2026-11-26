@@ -17,7 +17,7 @@ import Testing
       actual
         == .init(
           statement: #"DELETE FROM "users" WHERE "id" = ?1"#,
-          params: [.string("7B1C1F7C-9C6D-4B48-B6E6-24BCA0B773E1")]
+          params: [.string("7B1C1F7C-9C6D-4B48-B6E6-24BCA0B773E1")],
         )
     )
   }

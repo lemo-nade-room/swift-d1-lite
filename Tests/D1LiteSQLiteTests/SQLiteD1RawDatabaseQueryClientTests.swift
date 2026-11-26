@@ -28,7 +28,7 @@ import Testing
               count INTEGER NOT NULL
             )
             """,
-          params: []
+          params: [],
         )
       )
 
@@ -53,7 +53,7 @@ import Testing
         dateYMD: try Date.ISO8601FormatStyle().parse("2025-01-02T00:00:00Z"),
         note: "hello",
         optionalCount: 7,
-        count: 3
+        count: 3,
       )
       _ = try await d1.batch(user1.create())
 
@@ -76,7 +76,7 @@ import Testing
         dateYMD: try Date.ISO8601FormatStyle().parse("2025-02-01T00:00:00Z"),
         note: nil,
         optionalCount: nil,
-        count: 5
+        count: 5,
       )
       let userID3 = try #require(UUID(uuidString: "00000000-0000-0000-0000-000000000003"))
       let user3 = User(
@@ -92,7 +92,7 @@ import Testing
         dateYMD: try Date.ISO8601FormatStyle().parse("2025-03-10T00:00:00Z"),
         note: "memo",
         optionalCount: 0,
-        count: 8
+        count: 8,
       )
       _ = try await d1.batch([user2, user3].create())
 
@@ -147,7 +147,7 @@ import Testing
               UNIQUE(table_name, seq_nr)
             )
             """,
-          params: []
+          params: [],
         )
       )
 
@@ -159,7 +159,7 @@ import Testing
           errors: [
             .init(code: 7500, message: "UNIQUE constraint failed: locks.table_name, locks.seq_nr: SQLITE_CONSTRAINT")
           ],
-          messages: []
+          messages: [],
         )
       ) {
         try await d1.batch(lock.create(), duplicate.create())
@@ -169,7 +169,7 @@ import Testing
 
   private func withClient(
     inMemory: Bool,
-    action: @Sendable (SQLiteD1RawDatabaseQueryClient) async throws -> Void
+    action: @Sendable (SQLiteD1RawDatabaseQueryClient) async throws -> Void,
   ) async throws {
     let uuid = UUID()
     let filePathURL = FileManager.default.temporaryDirectory.appending(path: "\(uuid)-test.db")

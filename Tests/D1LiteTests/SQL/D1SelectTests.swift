@@ -18,7 +18,7 @@ import Testing
       actual
         == .init(
           statement: #"SELECT "id", "name", "count" FROM "samples" WHERE "id" = ?1 AND "count" = ?2 LIMIT 1"#,
-          params: [.string("7B1C1F7C-9C6D-4B48-B6E6-24BCA0B773E1"), .number(2)]
+          params: [.string("7B1C1F7C-9C6D-4B48-B6E6-24BCA0B773E1"), .number(2)],
         )
     )
   }
@@ -35,7 +35,7 @@ import Testing
         == .init(
           statement:
             #"SELECT "id", "name", "birthday", "counter", "double", "created_at", "updated_at", "context", "isLucky" FROM "users" WHERE "double" = ?1"#,
-          params: [.number(3.14)]
+          params: [.number(3.14)],
         )
     )
   }

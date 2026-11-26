@@ -10,7 +10,7 @@ import SQLiteNIO
 /// 制約違反は `SQLITE_CONSTRAINT`、それ以外は `SQLITE_ERROR` として扱います.
 func toD1RawDatabaseQueryClientError(
   reason: SQLiteError.Reason,
-  message: String
+  message: String,
 ) -> D1RawDatabaseQueryClientError {
   let code = sqliteErrorCodeString(for: reason)
   let message = message.isEmpty ? code : "\(message): \(code)"
@@ -18,7 +18,7 @@ func toD1RawDatabaseQueryClientError(
     errors: [
       D1ResponseInfo(code: 7500, message: message)
     ],
-    messages: []
+    messages: [],
   )
 }
 

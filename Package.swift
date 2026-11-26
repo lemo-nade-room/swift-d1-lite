@@ -59,7 +59,7 @@ let package = Package(
         .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
         .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
       ],
-      swiftSettings: swiftSettings
+      swiftSettings: swiftSettings,
     ),
     .testTarget(
       name: "D1LiteMacroTests",
@@ -68,7 +68,7 @@ let package = Package(
         .product(name: "SwiftSyntaxMacroExpansion", package: "swift-syntax"),
         .product(name: "MacroTesting", package: "swift-macro-testing"),
       ],
-      swiftSettings: swiftSettings
+      swiftSettings: swiftSettings,
     ),
 
     .target(

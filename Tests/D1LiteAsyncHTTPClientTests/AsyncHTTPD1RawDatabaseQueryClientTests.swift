@@ -77,7 +77,7 @@ import Testing
           errors: [
             .init(code: 7500, message: "UNIQUE constraint failed: locks.table_name, locks.seq_nr: SQLITE_CONSTRAINT")
           ],
-          messages: []
+          messages: [],
         )
       ) {
         try await d1.batch(

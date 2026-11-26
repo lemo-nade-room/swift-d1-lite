@@ -23,7 +23,7 @@ import Testing
             .string("2"),
             .string("Bob"),
             .number(2),
-          ]
+          ],
         )
     )
   }

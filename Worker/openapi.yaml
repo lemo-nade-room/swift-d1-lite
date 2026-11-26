@@ -1,0 +1,107 @@
+openapi: 3.1.2
+info:
+  title: D1 SQL Worker
+  description: D1へのSQLをHTTPで実行可能にします
+  version: 1.0.0
+servers:
+  - url: 'http://127.0.0.1:8787'
+    description: Development Server
+paths:
+  /normal/batch:
+    post:
+      operationId: batchNormal
+      description: 通常のbatchエンドポイント
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                title: D1PreparedStatement
+                type: object
+                required:
+                  - query
+                  - bind
+                properties:
+                  query:
+                    type: string
+                  bind:
+                    type: array
+                    items:
+                      oneOf:
+                        - type: object
+                          required:
+                            - raw
+                          properties:
+                            raw:
+                              type:
+                                - string
+                                - null
+                                - number
+                        - type: object
+                          required:
+                            - blob
+                          properties:
+                            blob:
+                              type: string
+                              format: byte
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required:
+                    - success
+                    - meta
+                    - results
+                  properties:
+                    success:
+                      type: boolean
+                    results:
+                      # TODO:
+                    meta:
+                      title: D1Meta
+                      type: object
+                      required:
+                        - duration
+                        - size_after
+                        - rows_read
+                        - rows_written
+                        - last_row_id
+                        - changed_db
+                        - changes
+                      properties:
+                        duration:
+                          type: number
+                        size_after:
+                          type: number
+                        rows_read:
+                          type: number
+                        rows_written:
+                          type: number
+                        last_row_id:
+                          type: number
+                        changed_db:
+                          type: boolean
+                        changes:
+                          type: number
+                        served_by_region:
+                          type: string
+                        served_by_colo:
+                          type: string
+                        served_by_primary:
+                          type: boolean
+                        timings:
+                          type: object
+                          required:
+                            - sql_duration_ms
+                          properties:
+                            sql_duration_ms:
+                              type: number
+                        total_attempts:
+                          type: number
+

@@ -18,6 +18,6 @@ func toD1RawDatabaseQueryClientErrorFromError(_ error: any Error) -> D1RawDataba
     errors: [
       D1ResponseInfo(code: 7500, message: String(describing: error))
     ],
-    messages: []
+    messages: [],
   )
 }

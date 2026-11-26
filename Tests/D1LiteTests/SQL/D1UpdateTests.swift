@@ -19,7 +19,7 @@ import Testing
       actual
         == .init(
           statement: #"UPDATE "users" SET "name" = ?1 WHERE "id" = ?2"#,
-          params: [.string("Bob"), .string("7B1C1F7C-9C6D-4B48-B6E6-24BCA0B773E1")]
+          params: [.string("Bob"), .string("7B1C1F7C-9C6D-4B48-B6E6-24BCA0B773E1")],
         )
     )
   }

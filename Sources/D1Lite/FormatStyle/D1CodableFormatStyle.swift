@@ -33,7 +33,7 @@ public struct D1CodableFormatStyle<Value: Codable>: Sendable, ParseableFormatSty
         throw D1FormatStyle.ParseError.invalidFormat(
           value,
           typename: "Codable",
-          message: "UTF-8 形式である必要があります。"
+          message: "UTF-8 形式である必要があります。",
         )
       }
       return try JSONDecoder().decode(Value.self, from: data)

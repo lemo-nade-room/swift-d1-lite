@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "tsBuildInfoFile": ".cloudflare/cache/worker.tsbuildinfo" },
+  "include": ["src/**/*.ts", "cloudflare.config.ts", ".cloudflare/types"]
+}
